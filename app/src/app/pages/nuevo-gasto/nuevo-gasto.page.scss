@@ -1,0 +1,850 @@
+/* Barra superior */
+
+.expense-header {
+  box-shadow: none;
+}
+
+.expense-header ion-toolbar {
+  --background: var(--app-background);
+  --border-width: 0;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+.toolbar-layout {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.back-button,
+.toolbar-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  color: var(--app-lime);
+
+  ion-icon {
+    font-size: 23px;
+  }
+}
+
+.back-button {
+  text-decoration: none;
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: var(--app-lime);
+    background: var(--app-surface-2);
+  }
+}
+
+.toolbar-info {
+  flex: 1;
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    color: var(--app-text);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--app-text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+}
+
+.toolbar-icon {
+  background: rgba(183, 255, 42, 0.07);
+  border-color: rgba(183, 255, 42, 0.16);
+}
+
+
+/* Distribución general */
+
+.expense-layout {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 22px 35px;
+  box-sizing: border-box;
+}
+
+
+/* Encabezado de bienvenida */
+
+.intro-section {
+  margin-bottom: 27px;
+
+  h2 {
+    margin: 16px 0 8px;
+    color: var(--app-text);
+    font-size: clamp(29px, 7vw, 37px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    span {
+      color: var(--app-lime);
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--app-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(183, 255, 42, 0.18);
+  border-radius: 30px;
+  background: rgba(183, 255, 42, 0.06);
+  color: var(--app-lime);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--app-lime);
+  box-shadow: 0 0 9px var(--app-lime);
+}
+
+
+/* Tarjeta del monto */
+
+.amount-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+
+  background: linear-gradient(
+    135deg,
+    #1b2722,
+    #121821 65%
+  );
+
+  border: 1px solid rgba(183, 255, 42, 0.25);
+  border-radius: 24px;
+}
+
+.amount-decoration {
+  position: absolute;
+  top: -100px;
+  right: -90px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0,
+    transparent 20px,
+    rgba(183, 255, 42, 0.06) 21px,
+    transparent 22px
+  );
+
+  pointer-events: none;
+}
+
+.amount-heading,
+.amount-input,
+.amount-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.amount-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  span {
+    color: var(--app-text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  ion-icon {
+    color: var(--app-lime);
+    font-size: 25px;
+  }
+}
+
+.amount-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--app-lime);
+
+  ion-input {
+    flex: 1;
+    min-width: 0;
+
+    --background: transparent;
+    --color: var(--app-text);
+    --placeholder-color: #697687;
+    --placeholder-opacity: 1;
+    --padding-start: 0;
+    --padding-end: 0;
+    --highlight-color-focused: transparent;
+    --highlight-color-invalid: transparent;
+    --highlight-color-valid: transparent;
+
+    font-size: clamp(30px, 9vw, 47px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ion-input::part(native) {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+}
+
+.currency-symbol {
+  color: var(--app-lime);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.amount-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--app-text-muted);
+  font-size: 11px;
+}
+
+.currency-code {
+  padding: 5px 9px;
+  background: rgba(183, 255, 42, 0.09);
+  border-radius: 6px;
+  color: var(--app-lime);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+
+/* Encabezados de secciones */
+
+.details-section,
+.photo-section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  margin-bottom: 17px;
+
+  h3 {
+    margin: 6px 0 0;
+    color: var(--app-text);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+  }
+}
+
+.section-eyebrow {
+  color: var(--app-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+
+/* Panel de información */
+
+.details-panel {
+  padding: 20px;
+  background: var(--app-background-soft);
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+}
+
+.field-group {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  transition: border-color 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--app-lime);
+  }
+
+  > ion-icon {
+    flex-shrink: 0;
+    color: var(--app-text-muted);
+    font-size: 20px;
+  }
+
+  ion-input,
+  ion-select,
+  ion-textarea {
+    flex: 1;
+    min-width: 0;
+    color: var(--app-text);
+    font-size: 14px;
+
+    --background: transparent;
+    --padding-start: 0;
+    --padding-end: 0;
+    --highlight-color-focused: transparent;
+    --highlight-color-valid: transparent;
+    --highlight-color-invalid: transparent;
+    --placeholder-color: var(--app-text-muted);
+  }
+
+  ion-select::part(icon) {
+    color: var(--app-lime);
+    opacity: 1;
+  }
+}
+
+.input-invalid {
+  border-color: #ff737d !important;
+}
+
+
+/* Selector de fecha */
+
+.date-box {
+  min-height: 66px;
+  box-sizing: border-box;
+}
+
+.date-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 3px 0;
+}
+
+.date-label {
+  color: var(--app-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+ion-datetime-button.date-trigger {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+
+ion-datetime-button.date-trigger::part(native) {
+  margin: 0;
+  padding: 5px 8px;
+
+  background: rgba(183, 255, 42, 0.06);
+  color: var(--app-text);
+
+  border: 1px solid rgba(183, 255, 42, 0.15);
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+ion-datetime-button.date-trigger::part(native):hover {
+  background: rgba(183, 255, 42, 0.12);
+  border-color: var(--app-lime);
+}
+
+
+/* Ventana emergente del calendario */
+
+ion-modal.date-modal {
+  --width: calc(100% - 32px);
+  --max-width: 360px;
+  --height: fit-content;
+  --max-height: 90vh;
+
+  --background: var(--app-background-soft);
+  --border-radius: 22px;
+  --border-width: 1px;
+  --border-style: solid;
+  --border-color: var(--app-border);
+
+  --box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --backdrop-opacity: 0.65;
+}
+
+ion-modal.date-modal::part(content) {
+  overflow: auto;
+  border-radius: 22px;
+}
+
+
+/* Personalización de ion-datetime */
+
+ion-datetime.expense-calendar {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+
+  --background: var(--app-background-soft);
+  --background-rgb: 18, 24, 33;
+
+  --ion-text-color: var(--app-text);
+  --ion-color-primary: var(--app-lime);
+  --ion-color-primary-rgb: 183, 255, 42;
+  --ion-color-primary-contrast: #0b0f14;
+
+  --wheel-fade-background-rgb: 18, 24, 33;
+  --wheel-highlight-background: var(--app-surface);
+  --wheel-highlight-border-radius: 10px;
+
+  color: var(--app-text);
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+ion-datetime.expense-calendar::part(calendar-day) {
+  color: var(--app-text);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+ion-datetime.expense-calendar::part(calendar-day today) {
+  color: var(--app-lime);
+  font-weight: 800;
+}
+
+ion-datetime.expense-calendar::part(calendar-day active) {
+  background: var(--app-lime);
+  color: #0b0f14;
+  font-weight: 800;
+}
+
+ion-datetime.expense-calendar::part(calendar-day):focus-visible {
+  outline: 1px solid var(--app-lime);
+  outline-offset: -2px;
+}
+
+ion-datetime.expense-calendar::part(month-year-button) {
+  color: var(--app-text);
+  font-weight: 800;
+}
+
+ion-datetime.expense-calendar::part(wheel-item) {
+  color: var(--app-text-muted);
+}
+
+ion-datetime.expense-calendar::part(wheel-item active) {
+  color: var(--app-lime);
+  font-weight: 800;
+}
+
+
+/* Nota adicional */
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 10px;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.textarea-box {
+  align-items: flex-start;
+
+  > ion-icon {
+    margin-top: 12px;
+  }
+}
+
+.field-counter {
+  margin-top: 7px;
+  color: var(--app-text-muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.requirement-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  color: var(--app-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.required-tag {
+  background: rgba(183, 255, 42, 0.08);
+  border-color: rgba(183, 255, 42, 0.25);
+  color: var(--app-lime);
+}
+
+.conditional-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 12px;
+  background: rgba(77, 215, 255, 0.05);
+  border: 1px solid rgba(77, 215, 255, 0.12);
+  border-radius: 10px;
+  color: var(--app-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+
+  ion-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--app-blue);
+    font-size: 17px;
+  }
+}
+
+
+/* Mensajes de validación */
+
+.error-text {
+  margin: 8px 3px 0;
+  color: #ff737d;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.amount-card .error-text {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Comprobante fotográfico */
+
+.photo-card {
+  padding: 22px;
+  background: var(--app-background-soft);
+  border: 1px dashed var(--app-border);
+  border-radius: 22px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+
+  h4 {
+    margin: 16px 0 9px;
+    color: var(--app-text);
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  > p {
+    max-width: 300px;
+    margin: 0 auto;
+    color: var(--app-text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.photo-required {
+  border-color: rgba(183, 255, 42, 0.5);
+
+  background: linear-gradient(
+    145deg,
+    rgba(183, 255, 42, 0.04),
+    var(--app-background-soft)
+  );
+}
+
+.photo-status {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.camera-icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+  background: var(--app-surface);
+  color: var(--app-text-muted);
+
+  ion-icon {
+    font-size: 35px;
+  }
+}
+
+.photo-required .camera-icon {
+  color: var(--app-lime);
+  background: rgba(183, 255, 42, 0.09);
+  border-color: rgba(183, 255, 42, 0.16);
+}
+
+.camera-button,
+.photo-actions ion-button {
+  --border-color: rgba(183, 255, 42, 0.35);
+  --border-radius: 12px;
+  --border-width: 1px;
+  --color: var(--app-lime);
+
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.camera-button {
+  margin: 20px 0 0;
+}
+
+.photo-format {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: var(--app-text-muted);
+  font-size: 10px;
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+
+/* Vista previa del comprobante */
+
+.photo-preview {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--app-background);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+}
+
+.photo-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: var(--app-lime);
+  font-size: 12px;
+  font-weight: 700;
+
+  ion-icon {
+    font-size: 19px;
+  }
+}
+
+.photo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+
+  ion-button {
+    margin: 0;
+  }
+}
+
+.remove-photo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 115, 125, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 115, 125, 0.06);
+  color: #ff737d;
+
+  ion-icon {
+    font-size: 21px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+
+/* Botón de almacenamiento */
+
+.submit-section {
+  margin-top: 30px;
+
+  p {
+    margin: 14px 0 0;
+    color: var(--app-text-muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
+.save-button {
+  min-height: 54px;
+  margin: 0;
+
+  --border-radius: 14px;
+  --background: var(--app-lime);
+  --color: #0b0f14;
+  --box-shadow: 0 6px 24px rgba(183, 255, 42, 0.15);
+
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: none;
+
+  ion-icon {
+    font-size: 21px;
+  }
+}
+
+
+/* Pie de pantalla */
+
+.expense-footer {
+  margin-top: 35px;
+  color: var(--app-text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+
+/* Diseño adaptable */
+
+@media (min-width: 600px) {
+
+  .expense-layout {
+    padding: 30px 30px 40px;
+  }
+
+  .toolbar-layout {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .amount-card {
+    padding: 28px;
+  }
+
+  .details-panel,
+  .photo-card {
+    padding: 25px;
+  }
+}
+
+
+@media (max-width: 360px) {
+
+  .expense-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .toolbar-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 10px;
+  }
+
+  .toolbar-info h1 {
+    font-size: 17px;
+  }
+
+  .toolbar-icon {
+    display: none;
+  }
+
+  .details-panel,
+  .photo-card {
+    padding: 16px;
+  }
+
+  .amount-card {
+    padding: 18px;
+  }
+
+  .input-box {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .date-label {
+    font-size: 10px;
+  }
+
+  ion-datetime-button.date-trigger::part(native) {
+    font-size: 12px;
+  }
+
+  ion-modal.date-modal {
+    --width: calc(100% - 20px);
+  }
+}

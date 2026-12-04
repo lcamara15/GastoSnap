@@ -1,0 +1,41 @@
+# Dependencias y compilación del frontend
+app/node_modules/
+app/.angular/
+app/www/
+app/dist/
+
+# Entorno de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Base de datos y fotografías
+backend/*.db
+backend/*.db-*
+backend/uploads/
+
+# Configuración privada
+.jwt_secret
+.env
+.env.*
+!.env.example
+
+# Proyecto Android
+app/android/.gradle/
+app/android/.idea/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+app/android/captures/
+*.apk
+*.aab
+
+# Respaldos de Capacitor
+android-cap9-respaldo/
+*.cap9.bak
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db

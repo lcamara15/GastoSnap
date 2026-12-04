@@ -1,0 +1,522 @@
+<ion-header class="dashboard-header">
+
+  <ion-toolbar>
+
+    <div class="toolbar-layout">
+
+      <div class="brand">
+
+        <div class="brand-icon">
+          <ion-icon name="receipt-outline"></ion-icon>
+        </div>
+
+        <div class="brand-info">
+
+          <h1>gastosnap<span>.</span></h1>
+
+          <p>
+            {{ usuario?.nombre }}
+            <span class="user-code">
+              · #{{ usuario?.codigo }}
+            </span>
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="logout-button"
+        aria-label="Cerrar sesión"
+        (click)="confirmarSalida()">
+
+        <ion-icon name="log-out-outline"></ion-icon>
+
+      </button>
+
+    </div>
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content>
+
+  <!-- Actualización del listado -->
+
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="actualizarLista($event)">
+
+    <ion-refresher-content>
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+
+  <main class="dashboard-layout">
+
+    <!-- Bienvenida -->
+
+    <section class="welcome-section">
+
+      <div class="status-tag">
+        <span class="status-dot"></span>
+        TU ESPACIO FINANCIERO
+      </div>
+
+      <h2>Hola, <span>{{ primerNombre }}.</span></h2>
+
+      <p>Cada movimiento cuenta.</p>
+
+    </section>
+
+
+    <!-- Resumen financiero -->
+
+    <ion-card class="balance-card">
+
+      <div class="balance-decoration"></div>
+
+      <div class="balance-heading">
+
+        <span>TOTAL ACUMULADO</span>
+
+        <div class="balance-icon">
+          <ion-icon name="wallet-outline"></ion-icon>
+        </div>
+
+      </div>
+
+      <div class="balance-amount">
+        {{ formatoMoneda(totalFiltrado) }}
+      </div>
+
+      <div class="balance-footer">
+
+        <div class="movement-counter">
+
+          <span class="counter-dot"></span>
+
+          {{ movimientosFiltrados.length }}
+
+          {{ movimientosFiltrados.length === 1
+            ? 'movimiento registrado'
+            : 'movimientos registrados' }}
+
+        </div>
+
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+      </div>
+
+    </ion-card>
+
+
+    <!-- Encabezado del listado -->
+
+    <section class="movements-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-eyebrow">
+            HISTORIAL FINANCIERO
+          </span>
+
+          <h3>Mis movimientos</h3>
+
+        </div>
+
+        <span class="movement-badge">
+          {{ movimientosFiltrados.length }}
+        </span>
+
+      </div>
+
+
+      <!-- Filtro de categorías -->
+
+      <div class="filter-box">
+
+        <ion-icon name="filter-outline"></ion-icon>
+
+        <ion-select
+          aria-label="Filtrar por categoría"
+          [(ngModel)]="categoriaSeleccionada"
+          interface="popover"
+          [interfaceOptions]="{ cssClass: 'neon-select' }">
+
+          <ion-select-option value="Todas">
+            Todas las categorías
+          </ion-select-option>
+
+          @for (categoria of categorias; track categoria) {
+
+            <ion-select-option [value]="categoria">
+              {{ categoria }}
+            </ion-select-option>
+
+          }
+
+        </ion-select>
+
+      </div>
+
+
+      <!-- Estado de carga -->
+
+      @if (cargando) {
+
+        <ion-card class="state-card">
+
+          <ion-spinner name="crescent"></ion-spinner>
+
+          <h4>Consultando movimientos</h4>
+
+          <p>Recuperando tu información financiera.</p>
+
+        </ion-card>
+
+      } @else if (errorCarga) {
+
+        <!-- Error de conexión -->
+
+        <ion-card class="state-card">
+
+          <div class="state-icon">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </div>
+
+          <h4>No pudimos cargar tus gastos</h4>
+
+          <p>
+            Verifica tu conexión e intenta nuevamente.
+          </p>
+
+          <ion-button
+            fill="outline"
+            (click)="cargarMovimientos()">
+
+            Reintentar
+
+          </ion-button>
+
+        </ion-card>
+
+      } @else if (movimientos.length === 0) {
+
+        <!-- Usuario sin movimientos -->
+
+        <ion-card class="state-card">
+
+          <div class="state-icon">
+            <ion-icon name="receipt-outline"></ion-icon>
+          </div>
+
+          <h4>Aún no tienes movimientos</h4>
+
+          <p>
+            Registra tu primer gasto y comienza a
+            organizar tus finanzas personales.
+          </p>
+
+          <ion-button
+            fill="outline"
+            routerLink="/nuevo-gasto">
+
+            <ion-icon
+              slot="start"
+              name="add-outline">
+            </ion-icon>
+
+            Registrar mi primer gasto
+
+          </ion-button>
+
+        </ion-card>
+
+      } @else if (movimientosFiltrados.length === 0) {
+
+        <!-- Filtro sin resultados -->
+
+        <ion-card class="state-card">
+
+          <div class="state-icon">
+            <ion-icon name="filter-outline"></ion-icon>
+          </div>
+
+          <h4>Sin movimientos en esta categoría</h4>
+
+          <p>
+            Selecciona otra categoría para consultar
+            tus gastos registrados.
+          </p>
+
+          <ion-button
+            fill="outline"
+            (click)="categoriaSeleccionada = 'Todas'">
+
+            Ver todos los movimientos
+
+          </ion-button>
+
+        </ion-card>
+
+      } @else {
+
+        <!-- Listado de gastos -->
+
+        <ion-list
+          class="movements-list"
+          lines="none">
+
+          @for (
+            movimiento of movimientosFiltrados;
+            track movimiento.id
+          ) {
+
+            <ion-item
+              class="movement-item"
+              lines="none"
+              [detail]="false">
+
+              <ion-card
+                class="movement-card"
+                [ngClass]="
+                  estilosCategoria[movimiento.categoria].clase
+                ">
+
+                <div class="movement-main">
+
+                  <div class="category-icon">
+
+                    <ion-icon
+                      [name]="
+                        estilosCategoria[movimiento.categoria].icono
+                      ">
+                    </ion-icon>
+
+                  </div>
+
+                  <div class="movement-info">
+
+                    <h4>{{ movimiento.descripcion }}</h4>
+
+                    <ion-chip class="category-tag">
+
+                      {{ movimiento.categoria }}
+
+                    </ion-chip>
+
+                    <div class="movement-date">
+
+                      <ion-icon name="calendar-outline">
+                      </ion-icon>
+
+                      {{ formatoFecha(movimiento.fecha) }}
+
+                    </div>
+
+                  </div>
+
+                  <div class="movement-amount">
+
+                    {{ formatoMoneda(movimiento.monto) }}
+
+                  </div>
+
+                </div>
+
+
+                <!-- Nota del movimiento -->
+
+                @if (movimiento.nota) {
+
+                  <div class="movement-note">
+
+                    <ion-icon name="document-text-outline">
+                    </ion-icon>
+
+                    <p>{{ movimiento.nota }}</p>
+
+                  </div>
+
+                }
+
+
+                <!-- Acciones y fotografía -->
+
+                <div class="movement-actions">
+
+                  @if (movimiento.fotografia) {
+
+                    <button
+                      type="button"
+                      class="receipt-button"
+                      [disabled]="!recibos[movimiento.id]"
+                      (click)="mostrarRecibo(movimiento)">
+
+                      @if (recibos[movimiento.id]) {
+
+                        <img
+                          [src]="recibos[movimiento.id]"
+                          alt="Miniatura del recibo">
+
+                      } @else {
+
+                        <ion-icon name="image-outline">
+                        </ion-icon>
+
+                      }
+
+                      <span>Ver recibo</span>
+
+                    </button>
+
+                  } @else {
+
+                    <span class="no-receipt">
+
+                      <ion-icon name="image-outline">
+                      </ion-icon>
+
+                      Sin fotografía
+
+                    </span>
+
+                  }
+
+                  <button
+                    type="button"
+                    class="delete-button"
+                    aria-label="Eliminar movimiento"
+                    (click)="confirmarEliminacion(movimiento)">
+
+                    <ion-icon name="trash-outline"></ion-icon>
+
+                  </button>
+
+                </div>
+
+              </ion-card>
+
+            </ion-item>
+
+          }
+
+        </ion-list>
+
+      }
+
+    </section>
+
+
+    <!-- Pie de pantalla -->
+
+    <footer class="dashboard-footer">
+      GASTOSNAP &copy; 2026
+    </footer>
+
+  </main>
+
+
+  <!-- Visor de fotografías -->
+
+  <ion-modal
+    [isOpen]="visorAbierto"
+    (didDismiss)="cerrarRecibo()"
+    class="receipt-modal">
+
+    <ng-template>
+
+      <ion-header>
+
+        <ion-toolbar>
+
+          <div class="viewer-toolbar">
+
+            <div>
+
+              <h3>Comprobante</h3>
+
+              <p>{{ descripcionRecibo }}</p>
+
+            </div>
+
+            <button
+              type="button"
+              class="viewer-close"
+              aria-label="Cerrar fotografía"
+              (click)="cerrarRecibo()">
+
+              <ion-icon name="close-outline"></ion-icon>
+
+            </button>
+
+          </div>
+
+        </ion-toolbar>
+
+      </ion-header>
+
+      <ion-content>
+
+        <div class="receipt-viewer">
+
+          @if (reciboSeleccionado) {
+
+            <img
+              [src]="reciboSeleccionado"
+              [alt]="'Recibo de ' + descripcionRecibo">
+
+          }
+
+        </div>
+
+      </ion-content>
+
+    </ng-template>
+
+  </ion-modal>
+
+</ion-content>
+
+
+<!-- Barra inferior de registro -->
+
+<ion-footer class="expense-action-footer">
+
+  <ion-toolbar>
+
+    <div class="expense-action-layout">
+
+      <div class="expense-action-info">
+
+        <h4>Nuevo movimiento</h4>
+
+        <p>Registra un gasto en tu historial.</p>
+
+      </div>
+
+      <ion-fab class="footer-fab">
+
+        <ion-fab-button
+          class="add-expense-button"
+          routerLink="/nuevo-gasto"
+          aria-label="Registrar nuevo gasto">
+
+          <ion-icon name="add-outline"></ion-icon>
+
+        </ion-fab-button>
+
+      </ion-fab>
+
+    </div>
+
+  </ion-toolbar>
+
+</ion-footer>

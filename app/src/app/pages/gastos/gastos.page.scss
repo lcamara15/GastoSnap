@@ -1,0 +1,966 @@
+/* Barra superior */
+
+.dashboard-header {
+  box-shadow: none;
+}
+
+.dashboard-header ion-toolbar {
+  --background: var(--app-background);
+  --border-width: 0;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+.toolbar-layout {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--app-lime);
+  color: var(--app-background);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(183, 255, 42, 0.12);
+
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+.brand-info {
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    color: var(--app-text);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+
+    span {
+      color: var(--app-lime);
+    }
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--app-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}
+
+.user-code {
+  color: var(--app-lime);
+  font-weight: 700;
+}
+
+.logout-button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  color: var(--app-text-muted);
+  transition: 0.2s ease;
+
+  ion-icon {
+    font-size: 23px;
+  }
+
+  &:hover {
+    color: var(--app-lime);
+    border-color: var(--app-lime);
+  }
+}
+
+
+/* Distribución general */
+
+.dashboard-layout {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 22px 30px;
+  box-sizing: border-box;
+}
+
+
+/* Adaptación de las tarjetas de Ionic */
+
+ion-card.balance-card,
+ion-card.state-card,
+ion-card.movement-card {
+  display: block;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+
+/* Bienvenida */
+
+.welcome-section {
+  margin-bottom: 26px;
+
+  h2 {
+    margin: 16px 0 7px;
+    color: var(--app-text);
+    font-size: clamp(29px, 7vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+
+    span {
+      color: var(--app-lime);
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--app-text-muted);
+    font-size: 13px;
+  }
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(183, 255, 42, 0.06);
+  border: 1px solid rgba(183, 255, 42, 0.18);
+  border-radius: 30px;
+  color: var(--app-lime);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--app-lime);
+  box-shadow: 0 0 9px var(--app-lime);
+}
+
+
+/* Tarjeta de resumen financiero */
+
+ion-card.balance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: none;
+  border-radius: 24px;
+
+  background: linear-gradient(
+    125deg,
+    #caff45 0%,
+    #b7ff2a 55%,
+    #9cde20 100%
+  );
+
+  --color: #0b0f14;
+  color: #0b0f14;
+
+  box-shadow: 0 10px 35px rgba(183, 255, 42, 0.09);
+}
+
+.balance-decoration {
+  position: absolute;
+  top: -90px;
+  right: -85px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0,
+    transparent 21px,
+    rgba(11, 15, 20, 0.09) 22px,
+    transparent 23px
+  );
+
+  pointer-events: none;
+}
+
+.balance-heading,
+.balance-footer,
+.balance-amount {
+  position: relative;
+  z-index: 1;
+}
+
+.balance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #35491a;
+  }
+}
+
+.balance-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(11, 15, 20, 0.09);
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.balance-amount {
+  margin: 12px 0 23px;
+  font-size: clamp(28px, 8vw, 48px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: #0b0f14;
+}
+
+.balance-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(11, 15, 20, 0.16);
+
+  > ion-icon {
+    font-size: 21px;
+  }
+}
+
+.movement-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #35491a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.counter-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #35491a;
+  border-radius: 50%;
+}
+
+
+/* Encabezado del historial */
+
+.movements-section {
+  margin-top: 33px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+
+  h3 {
+    margin: 6px 0 0;
+    color: var(--app-text);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+  }
+}
+
+.section-eyebrow {
+  color: var(--app-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.movement-badge {
+  min-width: 33px;
+  padding: 8px 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+  color: var(--app-lime);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* Filtro de categorías */
+
+.filter-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 16px;
+  margin-bottom: 20px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+
+  > ion-icon {
+    color: var(--app-lime);
+    font-size: 21px;
+    flex-shrink: 0;
+  }
+
+  ion-select {
+    width: 100%;
+    min-height: 47px;
+    color: var(--app-text);
+    font-size: 13px;
+    --placeholder-color: var(--app-text-muted);
+  }
+
+  ion-select::part(icon) {
+    color: var(--app-lime);
+    opacity: 1;
+  }
+}
+
+
+/* Estados del listado */
+
+ion-card.state-card {
+  padding: 35px 22px;
+  border: 1px dashed var(--app-border);
+  border-radius: 21px;
+
+  --background: var(--app-background-soft);
+  background: var(--app-background-soft);
+
+  box-shadow: none;
+  text-align: center;
+
+  h4 {
+    margin: 17px 0 9px;
+    color: var(--app-text);
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 280px;
+    margin: 0 auto;
+    color: var(--app-text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  ion-button {
+    margin: 22px 0 0;
+    --border-radius: 12px;
+    --border-width: 1px;
+    --border-color: rgba(183, 255, 42, 0.35);
+    --color: var(--app-lime);
+    font-size: 12px;
+    text-transform: none;
+  }
+
+  ion-spinner {
+    color: var(--app-lime);
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.state-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+
+  ion-icon {
+    color: var(--app-lime);
+    font-size: 32px;
+  }
+}
+
+
+/* Listado de movimientos mediante ion-list */
+
+ion-list.movements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 0;
+  margin: 0;
+
+  --background: transparent;
+  background: transparent;
+}
+
+
+/* Adaptación de los elementos ion-item */
+
+ion-item.movement-item {
+  width: 100%;
+  min-width: 0;
+
+  --background: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
+  --background-focused: transparent;
+
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+
+  --inner-padding-start: 0;
+  --inner-padding-end: 0;
+  --inner-padding-top: 0;
+  --inner-padding-bottom: 0;
+
+  --border-width: 0;
+  --inner-border-width: 0;
+  --border-color: transparent;
+  --min-height: 0;
+  --highlight-height: 0;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+ion-item.movement-item::part(native) {
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+
+/* Tarjetas individuales de gastos */
+
+ion-card.movement-card {
+  --category-color: #ffb84d;
+  --category-background: #403322;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 16px;
+
+  --background: var(--app-background-soft);
+  --color: var(--app-text);
+
+  background: var(--app-background-soft);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  box-shadow: none;
+
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--category-color);
+  }
+}
+
+.movement-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.category-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--category-background);
+  color: var(--category-color);
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.movement-info {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    margin: 0 0 7px;
+    color: var(--app-text);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+
+/* Etiquetas de categorías mediante ion-chip */
+
+ion-chip.category-tag {
+  display: inline-flex;
+  align-items: center;
+
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 4px 8px;
+
+  --background: var(--category-background);
+  --color: var(--category-color);
+
+  background: var(--category-background);
+  color: var(--category-color);
+
+  border: none;
+  border-radius: 6px;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  box-sizing: border-box;
+  cursor: default;
+}
+
+.movement-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--app-text-muted);
+  font-size: 11px;
+
+  ion-icon {
+    font-size: 13px;
+  }
+}
+
+.movement-amount {
+  color: var(--app-text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  max-width: 42%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+
+/* Colores de las nueve categorías */
+
+ion-card.categoria-alimentacion {
+  --category-color: #b7ff2a;
+  --category-background: #293820;
+}
+
+ion-card.categoria-supermercado {
+  --category-color: #5ee6a8;
+  --category-background: #173a30;
+}
+
+ion-card.categoria-transporte {
+  --category-color: #4dd7ff;
+  --category-background: #173440;
+}
+
+ion-card.categoria-servicios {
+  --category-color: #b388ff;
+  --category-background: #302642;
+}
+
+ion-card.categoria-salud {
+  --category-color: #ff737d;
+  --category-background: #40252d;
+}
+
+ion-card.categoria-entretenimiento {
+  --category-color: #ff7edb;
+  --category-background: #40263b;
+}
+
+ion-card.categoria-mascotas {
+  --category-color: #f5d879;
+  --category-background: #393524;
+}
+
+ion-card.categoria-compras {
+  --category-color: #8faaff;
+  --category-background: #242e47;
+}
+
+ion-card.categoria-otros {
+  --category-color: #ffb84d;
+  --category-background: #403322;
+}
+
+
+/* Notas y acciones */
+
+.movement-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 12px;
+  background: var(--app-surface);
+  border-radius: 10px;
+
+  ion-icon {
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--app-text-muted);
+  }
+
+  p {
+    margin: 0;
+    min-width: 0;
+    color: var(--app-text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+.movement-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 15px;
+  border-top: 1px solid var(--app-border);
+}
+
+.receipt-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  background: transparent;
+  color: var(--app-lime);
+  font-size: 11px;
+  font-weight: 700;
+
+  img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--app-border);
+  }
+
+  ion-icon {
+    font-size: 19px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.no-receipt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--app-text-muted);
+  font-size: 11px;
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+.delete-button {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 100, 100, 0.06);
+  border: 1px solid rgba(255, 100, 100, 0.12);
+  border-radius: 10px;
+  color: #ff737d;
+
+  ion-icon {
+    font-size: 19px;
+  }
+
+  &:hover {
+    background: rgba(255, 100, 100, 0.15);
+  }
+}
+
+
+/* Visor de comprobantes */
+
+.receipt-modal {
+  --background: var(--app-background);
+}
+
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 20px;
+
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--app-text);
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--app-text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.viewer-close {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--app-surface);
+  border-radius: 12px;
+  color: var(--app-lime);
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.receipt-viewer {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+
+  img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+}
+
+
+/* Pie de pantalla */
+
+.dashboard-footer {
+  margin-top: 35px;
+  color: var(--app-text-muted);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+
+/* Barra inferior de registro */
+
+.expense-action-footer {
+  box-shadow: none;
+  border-top: 1px solid var(--app-border);
+}
+
+.expense-action-footer ion-toolbar {
+  --background: var(--app-background-soft);
+  --border-width: 0;
+  --padding-top: 5px;
+  --padding-bottom: 5px;
+}
+
+.expense-action-layout {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.expense-action-info {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    margin: 0;
+    color: var(--app-text);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: var(--app-text-muted);
+    font-size: 11px;
+  }
+}
+
+
+/* Botón ion-fab dentro de la barra inferior */
+
+ion-fab.footer-fab {
+  position: relative;
+  inset: auto;
+  transform: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.add-expense-button {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  flex-shrink: 0;
+
+  --background: var(--app-lime);
+  --background-activated: #9cde20;
+  --background-hover: #caff45;
+  --color: #0b0f14;
+  --border-radius: 14px;
+  --box-shadow: 0 4px 18px rgba(183, 255, 42, 0.15);
+
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+
+/* Adaptación a diferentes tamaños */
+
+@media (min-width: 600px) {
+
+  .dashboard-layout {
+    padding: 30px 30px 35px;
+  }
+
+  .toolbar-layout,
+  .expense-action-layout {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  ion-card.balance-card {
+    padding: 28px;
+  }
+
+  ion-card.movement-card {
+    padding: 20px;
+  }
+}
+
+
+@media (max-width: 360px) {
+
+  .dashboard-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .toolbar-layout,
+  .expense-action-layout {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .brand-info h1 {
+    font-size: 21px;
+  }
+
+  ion-card.movement-card {
+    padding: 13px;
+  }
+
+  .movement-main {
+    gap: 9px;
+  }
+
+  .movement-amount {
+    font-size: 14px;
+  }
+
+  .category-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .expense-action-info p {
+    font-size: 10px;
+  }
+}

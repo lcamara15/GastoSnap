@@ -1,0 +1,79 @@
+:root {
+  /** Colores base de Ionic **/
+  --ion-color-primary: #b7ff2a;
+  --ion-color-primary-rgb: 183, 255, 42;
+  --ion-color-primary-contrast: #0b0f14;
+  --ion-color-primary-contrast-rgb: 11, 15, 20;
+  --ion-color-primary-shade: #a1e024;
+  --ion-color-primary-tint: #beff3f;
+
+  --ion-color-secondary: #4dd7ff;
+  --ion-color-secondary-rgb: 77, 215, 255;
+  --ion-color-secondary-contrast: #0b0f14;
+  --ion-color-secondary-contrast-rgb: 11, 15, 20;
+  --ion-color-secondary-shade: #44bddf;
+  --ion-color-secondary-tint: #5fdcff;
+
+  --ion-color-tertiary: #b388ff;
+  --ion-color-tertiary-rgb: 179, 136, 255;
+  --ion-color-tertiary-contrast: #0b0f14;
+  --ion-color-tertiary-contrast-rgb: 11, 15, 20;
+  --ion-color-tertiary-shade: #9e78e0;
+  --ion-color-tertiary-tint: #bb94ff;
+
+  --ion-color-success: #37e18c;
+  --ion-color-success-rgb: 55, 225, 140;
+  --ion-color-success-contrast: #0b0f14;
+  --ion-color-success-contrast-rgb: 11, 15, 20;
+  --ion-color-success-shade: #31c67b;
+  --ion-color-success-tint: #4be598;
+
+  --ion-color-warning: #ffb84d;
+  --ion-color-warning-rgb: 255, 184, 77;
+  --ion-color-warning-contrast: #0b0f14;
+  --ion-color-warning-contrast-rgb: 11, 15, 20;
+  --ion-color-warning-shade: #e0a243;
+  --ion-color-warning-tint: #ffbf5f;
+
+  --ion-color-danger: #ff6b6b;
+  --ion-color-danger-rgb: 255, 107, 107;
+  --ion-color-danger-contrast: #0b0f14;
+  --ion-color-danger-contrast-rgb: 11, 15, 20;
+  --ion-color-danger-shade: #e05e5e;
+  --ion-color-danger-tint: #ff7a7a;
+
+  --ion-color-dark: #121821;
+  --ion-color-dark-rgb: 18, 24, 33;
+  --ion-color-dark-contrast: #f4f7fb;
+  --ion-color-dark-contrast-rgb: 244, 247, 251;
+  --ion-color-dark-shade: #10151d;
+  --ion-color-dark-tint: #2a3039;
+
+  --ion-color-medium: #a9b4c2;
+  --ion-color-medium-rgb: 169, 180, 194;
+  --ion-color-medium-contrast: #0b0f14;
+  --ion-color-medium-contrast-rgb: 11, 15, 20;
+  --ion-color-medium-shade: #949eab;
+  --ion-color-medium-tint: #b2bcc8;
+
+  --ion-color-light: #f4f7fb;
+  --ion-color-light-rgb: 244, 247, 251;
+  --ion-color-light-contrast: #0b0f14;
+  --ion-color-light-contrast-rgb: 11, 15, 20;
+  --ion-color-light-shade: #d7d9dd;
+  --ion-color-light-tint: #f5f8fb;
+
+  /** Variables personalizadas de la app **/
+  --app-background: #0b0f14;
+  --app-background-soft: #121821;
+  --app-surface: #1a2230;
+  --app-surface-2: #202b3b;
+  --app-border: #273142;
+  --app-text: #f4f7fb;
+  --app-text-muted: #a9b4c2;
+  --app-lime: #b7ff2a;
+  --app-blue: #4dd7ff;
+  --app-purple: #b388ff;
+  --app-pink: #ff7edb;
+  --app-orange: #ffb84d;
+}

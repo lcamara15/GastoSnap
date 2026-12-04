@@ -1,0 +1,330 @@
+<ion-content [fullscreen]="true">
+
+  <main class="auth-layout registro-layout">
+
+    <div class="decoracion"></div>
+
+    <header class="brand">
+
+      <a
+        class="back-button"
+        routerLink="/login"
+        aria-label="Regresar al inicio de sesión">
+
+        <ion-icon name="arrow-back-outline"></ion-icon>
+
+      </a>
+
+      <div>
+        <h1>gastosnap<span>.</span></h1>
+        <small>FINANZAS PERSONALES</small>
+      </div>
+
+    </header>
+
+    <section class="intro">
+
+      <div class="status-tag">
+        <span class="status-dot"></span>
+        EMPIEZA HOY
+      </div>
+
+      <h2>
+        Un nuevo
+        <span>comienzo.</span>
+      </h2>
+
+      <p>
+        Crea tu espacio personal y organiza tus gastos
+        a tu manera.
+      </p>
+
+    </section>
+
+    <section class="auth-panel">
+
+      <h3>Crear cuenta</h3>
+
+      <form
+        #formulario="ngForm"
+        (ngSubmit)="registrar(formulario)"
+        novalidate>
+
+        <!-- Nombre -->
+
+        <div class="field-group">
+
+          <div class="input-box">
+
+            <ion-icon name="person-outline"></ion-icon>
+
+            <ion-input
+              label="Nombre completo"
+              labelPlacement="stacked"
+              name="nombre"
+              placeholder="Tu nombre"
+              autocomplete="name"
+              [(ngModel)]="nuevoUsuario.nombre"
+              #nombre="ngModel"
+              maxlength="100"
+              pattern=".*\S.*"
+              required>
+            </ion-input>
+
+          </div>
+
+          @if (nombre.touched && nombre.invalid) {
+
+            <p class="error-text">
+              Ingresa un nombre válido.
+            </p>
+
+          }
+
+        </div>
+
+        <!-- Correo electrónico -->
+
+        <div class="field-group">
+
+          <div class="input-box">
+
+            <ion-icon name="mail-outline"></ion-icon>
+
+            <ion-input
+              label="Correo electrónico"
+              labelPlacement="stacked"
+              type="email"
+              name="correo"
+              placeholder="correo@ejemplo.com"
+              autocomplete="email"
+              [(ngModel)]="nuevoUsuario.correo"
+              #correo="ngModel"
+              required
+              email>
+            </ion-input>
+
+          </div>
+
+          @if (correo.touched && correo.invalid) {
+
+            <p class="error-text">
+
+              @if (correo.errors?.['required']) {
+                Es necesario ingresar tu correo.
+              } @else {
+                Introduce un correo electrónico válido.
+              }
+
+            </p>
+
+          }
+
+        </div>
+
+        <!-- Código de usuario -->
+
+        <div class="field-group">
+
+          <div
+            class="input-box"
+            [class.input-invalid]="codigo.touched
+              && codigo.invalid">
+
+            <ion-icon name="finger-print-outline"></ion-icon>
+
+            <ion-input
+              label="Código de usuario"
+              labelPlacement="stacked"
+              type="text"
+              inputmode="numeric"
+              name="codigo"
+              placeholder="Ej. 0123"
+              autocomplete="off"
+              [(ngModel)]="nuevoUsuario.codigo"
+              #codigo="ngModel"
+              minlength="4"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              required>
+            </ion-input>
+
+          </div>
+
+          @if (codigo.touched && codigo.invalid) {
+
+            <p class="error-text">
+
+              @if (codigo.errors?.['required']) {
+                Ingresa tu código de usuario.
+              } @else {
+                El código debe contener exactamente 4 dígitos.
+              }
+
+            </p>
+
+          }
+
+        </div>
+
+        <!-- Contraseña -->
+
+        <div class="field-group">
+
+          <div class="input-box">
+
+            <ion-icon name="lock-closed-outline"></ion-icon>
+
+            <ion-input
+              label="Contraseña"
+              labelPlacement="stacked"
+              [type]="claveVisible ? 'text' : 'password'"
+              name="contrasena"
+              placeholder="Mínimo 6 caracteres"
+              autocomplete="new-password"
+              [(ngModel)]="nuevoUsuario.contrasena"
+              #clave="ngModel"
+              minlength="6"
+              required>
+            </ion-input>
+
+            <button
+              type="button"
+              class="visibility-button"
+              [attr.aria-label]="claveVisible
+                ? 'Ocultar contraseña'
+                : 'Mostrar contraseña'"
+              (click)="alternarClave()">
+
+              <ion-icon
+                [name]="claveVisible
+                  ? 'eye-off-outline'
+                  : 'eye-outline'">
+              </ion-icon>
+
+            </button>
+
+          </div>
+
+          @if (clave.touched && clave.invalid) {
+
+            <p class="error-text">
+
+              @if (clave.errors?.['required']) {
+                Define una contraseña.
+              } @else {
+                Utiliza al menos 6 caracteres.
+              }
+
+            </p>
+
+          }
+
+        </div>
+
+        <!-- Confirmación de contraseña -->
+
+        <div class="field-group">
+
+          <div
+            class="input-box"
+            [class.input-invalid]="confirmacion.touched
+              && (confirmacion.invalid || !clavesCoinciden)">
+
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+            <ion-input
+              label="Confirmar contraseña"
+              labelPlacement="stacked"
+              [type]="confirmacionVisible ? 'text' : 'password'"
+              name="confirmacion"
+              placeholder="Repite tu contraseña"
+              autocomplete="new-password"
+              [(ngModel)]="nuevoUsuario.confirmacion"
+              #confirmacion="ngModel"
+              required>
+            </ion-input>
+
+            <button
+              type="button"
+              class="visibility-button"
+              [attr.aria-label]="confirmacionVisible
+                ? 'Ocultar confirmación'
+                : 'Mostrar confirmación'"
+              (click)="alternarConfirmacion()">
+
+              <ion-icon
+                [name]="confirmacionVisible
+                  ? 'eye-off-outline'
+                  : 'eye-outline'">
+              </ion-icon>
+
+            </button>
+
+          </div>
+
+          @if (confirmacion.touched) {
+
+            @if (confirmacion.errors?.['required']) {
+
+              <p class="error-text">
+                Confirma tu contraseña.
+              </p>
+
+            } @else if (!clavesCoinciden) {
+
+              <p class="error-text">
+                Las contraseñas no coinciden.
+              </p>
+
+            } @else {
+
+              <p class="success-text">
+                Las contraseñas coinciden.
+              </p>
+
+            }
+
+          }
+
+        </div>
+
+        <!-- Botón de registro -->
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="primary-glow"
+          [disabled]="formulario.invalid
+            || !codigoValido
+            || !clavesCoinciden
+            || enviando">
+
+          Crear mi cuenta
+
+          <ion-icon
+            slot="end"
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </ion-button>
+
+      </form>
+
+    </section>
+
+    <p class="auth-footer">
+      ¿Ya tienes una cuenta?
+
+      <a class="link-inline" routerLink="/login">
+        Inicia sesión
+      </a>
+    </p>
+
+    <footer class="brand-footer">
+      GASTOSNAP &copy; 2026
+    </footer>
+
+  </main>
+
+</ion-content>

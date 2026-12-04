@@ -1,0 +1,582 @@
+<ion-header class="expense-header">
+
+  <ion-toolbar>
+
+    <div class="toolbar-layout">
+
+      <a
+        class="back-button"
+        routerLink="/gastos"
+        aria-label="Regresar a mis movimientos">
+
+        <ion-icon name="arrow-back-outline"></ion-icon>
+
+      </a>
+
+      <div class="toolbar-info">
+
+        <h1>Nuevo movimiento</h1>
+        <p>REGISTRO FINANCIERO</p>
+
+      </div>
+
+      <div class="toolbar-icon">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+
+    </div>
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content>
+
+  <main class="expense-layout">
+
+    <!-- Encabezado -->
+
+    <section class="intro-section">
+
+      <div class="status-tag">
+        <span class="status-dot"></span>
+        UN NUEVO MOVIMIENTO
+      </div>
+
+      <h2>Registra tu <span>gasto.</span></h2>
+
+      <p>Los pequeños detalles también cuentan.</p>
+
+    </section>
+
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardarMovimiento()"
+      novalidate>
+
+      <!-- Monto del gasto -->
+
+      <section class="amount-card">
+
+        <div class="amount-decoration"></div>
+
+        <div class="amount-heading">
+
+          <span>MONTO DEL MOVIMIENTO</span>
+
+          <ion-icon name="wallet-outline"></ion-icon>
+
+        </div>
+
+        <div class="amount-input">
+
+          <span class="currency-symbol">Q</span>
+
+          <ion-input
+            type="number"
+            inputmode="decimal"
+            formControlName="monto"
+            placeholder="0.00"
+            aria-label="Monto del gasto"
+            min="0.01"
+            max="999999999.99"
+            step="0.01"
+            autocomplete="off">
+          </ion-input>
+
+        </div>
+
+        <div class="amount-footer">
+
+          <span>Moneda · Quetzales (GTQ)</span>
+
+          <span class="currency-code">GTQ</span>
+
+        </div>
+
+        @if (mostrarError('monto')) {
+
+          <p class="error-text">
+
+            @if (campos.monto.hasError('required')) {
+
+              Ingresa el monto del gasto.
+
+            } @else if (campos.monto.hasError('formatoMonto')) {
+
+              Ingresa un monto con un máximo de dos decimales.
+
+            } @else if (
+              campos.monto.hasError('montoInvalido') ||
+              campos.monto.hasError('min')
+            ) {
+
+              El monto debe ser mayor que cero.
+
+            } @else {
+
+              El monto supera el límite permitido.
+
+            }
+
+          </p>
+
+        }
+
+      </section>
+
+
+      <!-- Detalles del movimiento -->
+
+      <section class="details-section">
+
+        <div class="section-heading">
+
+          <span class="section-eyebrow">
+            INFORMACIÓN DEL GASTO
+          </span>
+
+          <h3>Detalles del movimiento</h3>
+
+        </div>
+
+
+        <div class="details-panel">
+
+          <!-- Descripción -->
+
+          <div class="field-group">
+
+            <div
+              class="input-box"
+              [class.input-invalid]="mostrarError('descripcion')">
+
+              <ion-icon name="document-text-outline">
+              </ion-icon>
+
+              <ion-input
+                label="Descripción"
+                labelPlacement="stacked"
+                formControlName="descripcion"
+                placeholder="¿En qué gastaste?"
+                maxlength="50">
+              </ion-input>
+
+            </div>
+
+            @if (mostrarError('descripcion')) {
+
+              <p class="error-text">
+
+                @if (campos.descripcion.hasError('required')) {
+
+                  Ingresa una descripción.
+
+                } @else {
+
+                  La descripción debe tener entre
+                  3 y 50 caracteres.
+
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Categoría -->
+
+          <div class="field-group">
+
+            <div
+              class="input-box"
+              [class.input-invalid]="mostrarError('categoria')">
+
+              <ion-icon name="grid-outline"></ion-icon>
+
+              <ion-select
+                label="Categoría"
+                labelPlacement="stacked"
+                formControlName="categoria"
+                placeholder="Selecciona una categoría"
+                interface="popover"
+                [interfaceOptions]="{ cssClass: 'neon-select' }">
+
+                @for (categoria of categorias; track categoria) {
+
+                  <ion-select-option [value]="categoria">
+
+                    {{ categoria }}
+
+                  </ion-select-option>
+
+                }
+
+              </ion-select>
+
+            </div>
+
+            @if (mostrarError('categoria')) {
+
+              <p class="error-text">
+                Selecciona una categoría válida.
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Fecha mediante ion-datetime -->
+
+          <div class="field-group">
+
+            <div
+              class="input-box date-box"
+              [class.input-invalid]="mostrarError('fecha')">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <div class="date-field">
+
+                <span class="date-label">
+                  Fecha del movimiento
+                </span>
+
+                <ion-datetime-button
+                  datetime="fechaMovimiento"
+                  class="date-trigger"
+                  aria-label="Seleccionar fecha del movimiento">
+                </ion-datetime-button>
+
+              </div>
+
+            </div>
+
+            <!-- Calendario desplegable -->
+
+            <ion-modal
+              [keepContentsMounted]="true"
+              class="date-modal">
+
+              <ng-template>
+
+                <ion-datetime
+                  id="fechaMovimiento"
+                  class="expense-calendar"
+                  presentation="date"
+                  locale="es-GT"
+                  [firstDayOfWeek]="1"
+                  [max]="fechaMaxima"
+                  [showDefaultButtons]="true"
+                  doneText="Aceptar"
+                  cancelText="Cancelar"
+                  formControlName="fecha"
+                  (ionChange)="actualizarFecha()">
+
+                </ion-datetime>
+
+              </ng-template>
+
+            </ion-modal>
+
+            @if (mostrarError('fecha')) {
+
+              <p class="error-text">
+
+                @if (campos.fecha.hasError('fechaFutura')) {
+
+                  La fecha no puede ser posterior a hoy.
+
+                } @else {
+
+                  Ingresa una fecha válida.
+
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Nota adicional -->
+
+          <div class="field-group">
+
+            <div class="field-label">
+
+              <span>Nota adicional</span>
+
+              <span
+                class="requirement-tag"
+                [class.required-tag]="notaObligatoria">
+
+                {{ notaObligatoria
+                  ? 'Obligatoria'
+                  : 'Opcional' }}
+
+              </span>
+
+            </div>
+
+            <div
+              class="input-box textarea-box"
+              [class.input-invalid]="mostrarError('nota')">
+
+              <ion-icon name="create-outline"></ion-icon>
+
+              <ion-textarea
+                aria-label="Nota adicional"
+                formControlName="nota"
+                placeholder="Añade algún detalle sobre tu gasto..."
+                [autoGrow]="true"
+                [rows]="3"
+                maxlength="150">
+              </ion-textarea>
+
+            </div>
+
+            <div class="field-counter">
+
+              {{ cantidadCaracteresNota }} / 150
+
+            </div>
+
+            @if (notaObligatoria) {
+
+              <div class="conditional-info">
+
+                <ion-icon name="information-circle-outline">
+                </ion-icon>
+
+                <span>
+                  La categoría Otros requiere una nota
+                  que describa el tipo de gasto.
+                </span>
+
+              </div>
+
+            }
+
+            @if (mostrarError('nota')) {
+
+              <p class="error-text">
+
+                @if (campos.nota.hasError('required')) {
+
+                  Debes ingresar una nota para esta categoría.
+
+                } @else {
+
+                  La nota admite hasta 150 caracteres.
+
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- Comprobante fotográfico -->
+
+      <section class="photo-section">
+
+        <div class="section-heading">
+
+          <span class="section-eyebrow">
+            EVIDENCIA DEL MOVIMIENTO
+          </span>
+
+          <h3>Comprobante del gasto</h3>
+
+        </div>
+
+        <div
+          class="photo-card"
+          [class.photo-required]="fotoObligatoria"
+          [class.input-invalid]="mostrarError('fotografia')">
+
+          <div class="photo-status">
+
+            <span
+              class="requirement-tag"
+              [class.required-tag]="fotoObligatoria">
+
+              {{ fotoObligatoria
+                ? 'Fotografía obligatoria'
+                : 'Fotografía opcional' }}
+
+            </span>
+
+          </div>
+
+          @if (vistaPrevia) {
+
+            <!-- Fotografía incorporada -->
+
+            <div class="photo-preview">
+
+              <img
+                [src]="vistaPrevia"
+                alt="Vista previa del comprobante">
+
+            </div>
+
+            <div class="photo-success">
+
+              <ion-icon name="checkmark-circle-outline">
+              </ion-icon>
+
+              <span>Comprobante incorporado</span>
+
+            </div>
+
+            <div class="photo-actions">
+
+              <ion-button
+                type="button"
+                fill="outline"
+                [disabled]="capturando || guardando"
+                (click)="capturarFotografia()">
+
+                <ion-icon
+                  slot="start"
+                  name="camera-outline">
+                </ion-icon>
+
+                Cambiar foto
+
+              </ion-button>
+
+              <button
+                type="button"
+                class="remove-photo"
+                aria-label="Eliminar fotografía"
+                [disabled]="formulario.invalid || guardando || capturando"
+                (click)="quitarFotografia()">
+
+                <ion-icon name="trash-outline"></ion-icon>
+
+              </button>
+
+            </div>
+
+          } @else {
+
+            <!-- Espacio sin fotografía -->
+
+            <div class="camera-icon">
+
+              <ion-icon name="camera-outline"></ion-icon>
+
+            </div>
+
+            <h4>Captura tu comprobante</h4>
+
+            <p>
+              Adjunta una fotografía del recibo o factura
+              correspondiente a este movimiento.
+            </p>
+
+            <ion-button
+              type="button"
+              fill="outline"
+              class="camera-button"
+              [disabled]="capturando || guardando"
+              (click)="capturarFotografia()">
+
+              <ion-icon
+                slot="start"
+                name="camera-outline">
+              </ion-icon>
+
+              {{ capturando
+                ? 'Abriendo cámara...'
+                : 'Abrir cámara' }}
+
+            </ion-button>
+
+          }
+
+          <div class="photo-format">
+
+            <ion-icon name="image-outline"></ion-icon>
+
+            JPEG · Máximo 3 MB
+
+          </div>
+
+        </div>
+
+        <div class="conditional-info">
+
+          <ion-icon name="information-circle-outline">
+          </ion-icon>
+
+          <span>
+            La fotografía es obligatoria cuando el gasto
+            es igual o superior a Q100.00.
+          </span>
+
+        </div>
+
+        @if (mostrarError('fotografia')) {
+
+          <p class="error-text">
+            Debes adjuntar una fotografía del comprobante.
+          </p>
+
+        }
+
+      </section>
+
+
+      <!-- Guardar movimiento -->
+
+      <section class="submit-section">
+
+        <ion-button
+          type="submit"
+          expand="block"
+          class="primary-glow save-button"
+          [disabled]="formulario.invalid || guardando || capturando">
+
+          <ion-icon
+            slot="start"
+            name="checkmark-circle-outline">
+          </ion-icon>
+
+          {{ guardando
+            ? 'Guardando movimiento...'
+            : 'Guardar movimiento' }}
+
+        </ion-button>
+
+        <p>
+          Tu movimiento quedará asociado a tu cuenta personal.
+        </p>
+
+      </section>
+
+    </form>
+
+
+    <footer class="expense-footer">
+      GASTOSNAP &copy; 2026
+    </footer>
+
+  </main>
+
+</ion-content>

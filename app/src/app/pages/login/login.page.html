@@ -1,0 +1,171 @@
+<ion-content [fullscreen]="true">
+
+  <main class="auth-layout">
+
+    <div class="decoracion"></div>
+
+    <header class="brand">
+
+      <div class="brand-icon">
+        <ion-icon name="receipt-outline"></ion-icon>
+      </div>
+
+      <div>
+        <h1>gastosnap<span>.</span></h1>
+        <small>FINANZAS PERSONALES</small>
+      </div>
+
+    </header>
+
+    <section class="intro">
+
+      <div class="status-tag">
+        <span class="status-dot"></span>
+        TU PROPIO ESPACIO
+      </div>
+
+      <h2>
+        Toma el control
+        <span>de tus gastos.</span>
+      </h2>
+
+      <p>
+        Registra, organiza y captura cada movimiento
+        desde un mismo lugar.
+      </p>
+
+    </section>
+
+    <section class="auth-panel">
+
+      <h3>Iniciar sesión</h3>
+
+      <form
+        #formulario="ngForm"
+        (ngSubmit)="acceder(formulario)"
+        novalidate>
+
+        <div class="field-group">
+
+          <div class="input-box">
+
+            <ion-icon name="mail-outline"></ion-icon>
+
+            <ion-input
+              label="Correo electrónico"
+              labelPlacement="stacked"
+              type="email"
+              name="correo"
+              placeholder="correo@ejemplo.com"
+              autocomplete="email"
+              [(ngModel)]="correo"
+              #email="ngModel"
+              required
+              email>
+            </ion-input>
+
+          </div>
+
+          @if (email.touched && email.invalid) {
+
+            <p class="error-text">
+
+              @if (email.errors?.['required']) {
+                Es necesario ingresar tu correo.
+              } @else {
+                Introduce un correo electrónico válido.
+              }
+
+            </p>
+
+          }
+
+        </div>
+
+        <div class="field-group">
+
+          <div class="input-box">
+
+            <ion-icon name="lock-closed-outline"></ion-icon>
+
+            <ion-input
+              label="Contraseña"
+              labelPlacement="stacked"
+              [type]="claveVisible ? 'text' : 'password'"
+              name="contrasena"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [(ngModel)]="contrasena"
+              #clave="ngModel"
+              minlength="6"
+              required>
+            </ion-input>
+
+            <button
+              class="visibility-button"
+              type="button"
+              [attr.aria-label]="claveVisible
+                ? 'Ocultar contraseña'
+                : 'Mostrar contraseña'"
+              (click)="alternarVisibilidad()">
+
+              <ion-icon
+                [name]="claveVisible
+                  ? 'eye-off-outline'
+                  : 'eye-outline'">
+              </ion-icon>
+
+            </button>
+
+          </div>
+
+          @if (clave.touched && clave.invalid) {
+
+            <p class="error-text">
+
+              @if (clave.errors?.['required']) {
+                Ingresa tu contraseña.
+              } @else {
+                La contraseña requiere al menos 6 caracteres.
+              }
+
+            </p>
+
+          }
+
+        </div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="primary-glow"
+          [disabled]="formulario.invalid || enviando">
+
+          Ingresar
+
+          <ion-icon
+            slot="end"
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </ion-button>
+
+      </form>
+
+    </section>
+
+    <p class="auth-footer">
+      ¿No tienes una cuenta?
+
+      <a class="link-inline" routerLink="/registro">
+        Regístrate
+      </a>
+    </p>
+
+    <footer class="brand-footer">
+      GASTOSNAP &copy; 2026
+    </footer>
+
+  </main>
+
+</ion-content>

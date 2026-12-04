@@ -1,0 +1,310 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+ion-app,
+ion-content {
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+ion-content {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+ion-toolbar {
+  --background: rgba(11, 15, 20, 0.92);
+  --color: var(--app-text);
+  --border-color: transparent;
+}
+
+ion-title {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #1a2230 0%, #141c28 100%);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+ion-item {
+  --background: #18202c;
+  --color: var(--app-text);
+  --border-color: transparent;
+  --highlight-color-focused: var(--app-lime);
+  --highlight-color-valid: var(--app-lime);
+  --highlight-color-invalid: var(--ion-color-danger);
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+}
+
+ion-input,
+ion-textarea,
+ion-select,
+ion-datetime {
+  --color: var(--app-text);
+  --placeholder-color: var(--app-text-muted);
+}
+
+ion-button {
+  --border-radius: 16px;
+  min-height: 52px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: none;
+}
+
+ion-button.primary-glow {
+  --background: var(--app-lime);
+  --background-activated: var(--app-lime);
+  --background-focused: var(--app-lime);
+  --background-hover: var(--app-lime);
+  --color: #0b0f14;
+  box-shadow: 0 14px 30px rgba(183, 255, 42, 0.22);
+}
+
+ion-chip {
+  font-weight: 700;
+  border-radius: 14px;
+}
+
+.page-shell {
+  padding: 20px 20px 28px;
+}
+
+.hero-block {
+  margin-bottom: 28px;
+}
+
+.hero-kicker {
+  margin: 0 0 8px;
+  color: var(--app-lime);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.hero-subtitle {
+  margin: 12px 0 0;
+  color: var(--app-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.panel-card {
+  padding: 20px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1a2230 0%, #141c28 100%);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--app-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.helper-text {
+  margin: 6px 4px 0;
+  color: var(--app-text-muted);
+  font-size: 0.8rem;
+}
+
+.error-text {
+  margin: 6px 4px 0;
+  color: var(--ion-color-danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.link-inline {
+  color: var(--app-lime);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--app-text-muted);
+  font-size: 0.92rem;
+}
+
+ion-loading.neon-loading {
+  --background: var(--app-surface);
+  --spinner-color: var(--app-lime);
+  --color: var(--app-text);
+  --backdrop-opacity: 0.65;
+}
+
+ion-loading.neon-loading::part(container) {
+  border-radius: 18px;
+  border: 1px solid var(--app-border);
+}
+
+ion-toast.neon-toast {
+  --border-radius: 14px;
+  --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+ion-alert.neon-alert {
+  --background: #1a2230;
+  --max-width: 340px;
+  --backdrop-opacity: 0.65;
+
+  .alert-wrapper {
+    border: 1px solid #273142;
+    border-radius: 20px;
+  }
+
+  .alert-title {
+    color: #f4f7fb;
+    font-weight: 800;
+  }
+
+  .alert-message {
+    color: #a9b4c2;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .alert-button {
+    color: #b7ff2a;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .alert-button-role-cancel {
+    color: #a9b4c2;
+  }
+
+  .alert-button-role-destructive {
+    color: #ff737d;
+  }
+}
+
+ion-popover.neon-select {
+  --background: #121821;
+  --width: 270px;
+  --max-width: 85vw;
+  --max-height: 360px;
+  --box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+
+  &::part(content) {
+    border: 1px solid #273142;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  ion-content {
+    --background: #121821;
+  }
+
+  ion-list {
+    background: #121821 !important;
+    padding: 6px;
+    margin: 0;
+  }
+
+  ion-item {
+    --background: #121821;
+    --background-hover: #202b3b;
+    --background-activated: #293820;
+    --color: #f4f7fb;
+    --border-color: transparent;
+    --inner-border-width: 0;
+    --min-height: 43px;
+    --padding-start: 13px;
+    --inner-padding-end: 13px;
+
+    margin: 2px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  ion-radio {
+    --color: #536071;
+    --color-checked: #b7ff2a;
+
+    color: #f4f7fb;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  ion-item:has(ion-radio[aria-checked="true"]),
+  ion-item:has(ion-radio.radio-checked) {
+    --background: #293820;
+    --color: #b7ff2a;
+
+    ion-radio {
+      color: #b7ff2a;
+      font-weight: 700;
+    }
+  }
+}
+
+ion-input[type="number"] input::-webkit-inner-spin-button,
+ion-input[type="number"] input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+ion-input[type="number"] input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+ion-input input:-webkit-autofill,
+ion-input input:-webkit-autofill:hover,
+ion-input input:-webkit-autofill:focus,
+ion-input input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--app-surface) inset !important;
+  -webkit-text-fill-color: var(--app-text) !important;
+  caret-color: var(--app-lime);
+  border-radius: 6px;
+  transition: background-color 5000s ease-in-out 0s;
+}
